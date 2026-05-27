@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portway</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+  <main id="shell" class="shell shell-enter" role="dialog" aria-label="Portway browser launcher" aria-modal="true">
+    <header id="titlebar" class="titlebar" data-drag-region data-tauri-drag-region>
+      <div class="titlebar-left" data-drag-region data-tauri-drag-region>
+        <span class="app-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="4" y="4" width="56" height="56" rx="8" fill="url(#portwayMark)"/>
+            <path d="M18 36c9 0 12-13 26-13" stroke="white" stroke-width="5" stroke-linecap="round"/>
+            <path d="M18 44c12 0 15-12 26-12" stroke="#CFF7FF" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="18" cy="36" r="3.5" fill="white"/>
+            <circle cx="44" cy="23" r="3.5" fill="white"/>
+            <defs><linearGradient id="portwayMark" x1="4" y1="4" x2="60" y2="60"><stop stop-color="#2F7CF6"/><stop offset="0.55" stop-color="#13A0B7"/><stop offset="1" stop-color="#32B66F"/></linearGradient></defs>
+          </svg>
+        </span>
+        <span class="titlebar-text">Portway</span>
+      </div>
+      <div class="window-controls">
+        <button id="minimizeBtn" class="win-btn win-minimize" type="button" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8"/></svg>
+        </button>
+        <button id="zoomBtn" class="win-btn win-maximize" type="button" title="Maximize" aria-label="Maximize">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="0.5"/></svg>
+        </button>
+        <button id="closeBtn" class="win-btn win-close" type="button" title="Close" aria-label="Close">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5 8.5 8.5M8.5 1.5 1.5 8.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="toolbar" data-drag-region data-tauri-drag-region>
+      <div class="address-bar">
+        <span class="address-icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><path d="M6.5 8.5a3.5 3.5 0 0 0 5 0l1.5-1.5a3.5 3.5 0 0 0-5-5L7 3"/><path d="M9.5 7.5a3.5 3.5 0 0 0-5 0L3 9a3.5 3.5 0 0 0 5 5l1-1"/></svg>
+        </span>
+        <form id="urlForm" class="address-form" autocomplete="off">
+          <input id="urlEditor" type="text" spellcheck="false" autocomplete="off" aria-label="URL" placeholder="Enter URL or click a browser below">
+        </form>
+        <span id="hostText" class="address-host">Ready</span>
+      </div>
+      <button id="copyUrlBtn" class="toolbar-btn" type="button" title="Copy URL" aria-label="Copy URL">
+        <svg viewBox="0 0 16 16"><path d="M5.5 5.5h7v8h-7z"/><path d="M3.5 10.5v-8h7"/></svg>
+      </button>
+      <button id="privacyTile" class="toolbar-btn" type="button" aria-label="Private mode" aria-pressed="false" title="Private mode">
+        <svg viewBox="0 0 16 16"><path d="M8 2 3 4.5v3.5c0 3 1.9 5.8 5 7 3.1-1.2 5-4 5-7V4.5Z"/></svg>
+      </button>
+      <button id="settingsTile" class="toolbar-btn" type="button" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.5"/><path d="M13.3 10a1.2 1.2 0 0 0 .24 1.32l.03.03a1.44 1.44 0 1 1-2.04 2.04l-.03-.03A1.2 1.2 0 0 0 10 13.3a1.2 1.2 0 0 0-.74 1.1v.1a1.44 1.44 0 0 1-2.88 0v-.06A1.2 1.2 0 0 0 5.6 13.3a1.2 1.2 0 0 0-1.32.24l-.03.03a1.44 1.44 0 1 1-2.04-2.04l.03-.03A1.2 1.2 0 0 0 2.48 10a1.2 1.2 0 0 0-1.1-.74H1.3a1.44 1.44 0 0 1 0-2.88h.06A1.2 1.2 0 0 0 2.48 5.6a1.2 1.2 0 0 0-.24-1.32l-.03-.03a1.44 1.44 0 1 1 2.04-2.04l.03.03A1.2 1.2 0 0 0 5.6 2.48a1.2 1.2 0 0 0 .74-1.1V1.3a1.44 1.44 0 0 1 2.88 0v.06a1.2 1.2 0 0 0 .74 1.1 1.2 1.2 0 0 0 1.32-.24l.03-.03a1.44 1.44 0 1 1 2.04 2.04l-.03.03a1.2 1.2 0 0 0-.24 1.32 1.2 1.2 0 0 0 1.1.74h.1a1.44 1.44 0 0 1 0 2.88h-.06a1.2 1.2 0 0 0-1.1.74Z"/></svg>
+      </button>
+    </div>
+
+    <section id="launcherView" class="browser-panel">
+      <div class="panel-label">Select browser:</div>
+      <div id="browserGrid" class="browser-grid" role="listbox" aria-label="Available browsers"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <span>No supported browsers found. Install Chrome, Brave, Firefox, or Edge.</span>
+      </div>
+    </section>
+
+    <footer class="statusbar">
+      <span id="statusText" class="status-text">Ready</span>
+      <span class="status-version">v0.1.0</span>
+    </footer>
+
+    <section id="settingsPanel" class="settings-panel" hidden>
+      <div class="settings-titlebar">
+        <strong>Preferences</strong>
+        <button id="closeSettingsBtn" class="win-btn win-close settings-close-btn" type="button" title="Close" aria-label="Close settings">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5 8.5 8.5M8.5 1.5 1.5 8.5"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-tabs" role="tablist" aria-label="Settings categories">
+        <button class="settings-tab active" type="button" data-settings-tab="core">General</button>
+        <button class="settings-tab" type="button" data-settings-tab="rules">Rules</button>
+        <button class="settings-tab" type="button" data-settings-tab="privacy">Privacy</button>
+      </div>
+
+      <div class="settings-body">
+        <div id="settingsCore" class="settings-page">
+          <div class="field-group">
+            <label class="field-row"><input id="alwaysAsk" type="checkbox" checked><span>Always ask which browser to use</span></label>
+            <label class="field-row"><input id="rememberDomain" type="checkbox"><span>Use URL rules for automatic routing</span></label>
+          </div>
+          <div class="field-group">
+            <label class="field-row"><span>Theme:</span><select id="themeSelect"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+          </div>
+          <div class="button-row">
+            <button id="rescanBtn" class="btn" type="button">Re-scan browsers</button>
+            <button id="setDefaultBtn" class="btn btn-primary" type="button">Default apps...</button>
+          </div>
+        </div>
+
+        <div id="settingsRules" class="settings-page" hidden>
+          <div class="field-group">
+            <div class="rule-editor">
+              <input id="rulePattern" type="text" spellcheck="false" autocomplete="off" aria-label="Domain pattern" placeholder="github.com" class="field-input">
+              <select id="ruleBrowserSelect" aria-label="Rule browser" class="field-select"></select>
+              <button id="saveRuleBtn" class="btn btn-primary" type="button">Add</button>
+            </div>
+          </div>
+          <div id="rulesList" class="rules-list" aria-live="polite"></div>
+        </div>
+
+        <div id="settingsPrivacy" class="settings-page" hidden>
+          <div class="field-group">
+            <label class="field-row"><input id="maskUrls" type="checkbox" checked><span>Mask URLs in the address bar</span></label>
+            <label class="field-row"><input id="encryptConfig" type="checkbox" checked><span>Encrypt configuration file (DPAPI)</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

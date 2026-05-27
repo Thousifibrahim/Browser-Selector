@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portway — Browser Launcher for Windows</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- XP Window -->
+<div class="xp-window">
+
+  <!-- Title Bar -->
+  <div class="xp-titlebar">
+    <div class="xp-titlebar-left">
+      <svg class="xp-titlebar-icon" viewBox="0 0 64 64" fill="none">
+        <rect x="4" y="4" width="56" height="56" rx="8" fill="url(#pm)"/>
+        <path d="M18 36c9 0 12-13 26-13" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M18 44c12 0 15-12 26-12" stroke="#CFF7FF" stroke-width="5" stroke-linecap="round"/>
+        <defs><linearGradient id="pm" x1="4" y1="4" x2="60" y2="60"><stop stop-color="#2F7CF6"/><stop offset=".55" stop-color="#13A0B7"/><stop offset="1" stop-color="#32B66F"/></linearGradient></defs>
+      </svg>
+      <span class="xp-titlebar-text">Portway — Browser Launcher</span>
+    </div>
+    <div class="xp-titlebar-buttons">
+      <span class="xp-tb-btn xp-tb-min">_</span>
+      <span class="xp-tb-btn xp-tb-max">&#9633;</span>
+      <span class="xp-tb-btn xp-tb-close">&times;</span>
+    </div>
+  </div>
+
+  <!-- Menu Bar -->
+  <div class="xp-menubar">
+    <a href="#home" class="xp-menu-item active">Home</a>
+    <a href="#features" class="xp-menu-item">Features</a>
+    <a href="#download" class="xp-menu-item">Download</a>
+    <a href="#about" class="xp-menu-item">About</a>
+    <a href="https://github.com/Thousifibrahim/portway" class="xp-menu-item">GitHub &#8599;</a>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="xp-toolbar">
+    <span class="xp-address-label">Address</span>
+    <input class="xp-address-bar" type="text" value="https://thousifibrahim.github.io/portway/" readonly>
+    <span class="xp-go-btn">Go</span>
+  </div>
+
+  <!-- Content -->
+  <div class="xp-body">
+
+    <!-- Hero -->
+    <div class="xp-hero" id="home">
+      <svg class="xp-hero-icon" viewBox="0 0 64 64" fill="none">
+        <rect x="4" y="4" width="56" height="56" rx="8" fill="url(#pm2)"/>
+        <path d="M18 36c9 0 12-13 26-13" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M18 44c12 0 15-12 26-12" stroke="#CFF7FF" stroke-width="5" stroke-linecap="round"/>
+        <defs><linearGradient id="pm2" x1="4" y1="4" x2="60" y2="60"><stop stop-color="#2F7CF6"/><stop offset=".55" stop-color="#13A0B7"/><stop offset="1" stop-color="#32B66F"/></linearGradient></defs>
+      </svg>
+      <h1>Portway</h1>
+      <p>A lightweight, offline browser launcher for Windows. Click a link — pick your browser. No telemetry, no cloud, no bloat.</p>
+      <a href="https://github.com/Thousifibrahim/portway/releases" class="xp-btn xp-btn-primary" id="download">&#128229; Download Portway v0.1</a>
+      <div class="xp-sub">
+        Windows 10/11 &middot; Portable EXE &middot; ~5 MB &middot;
+        <a href="https://github.com/Thousifibrahim/portway">View source on GitHub</a>
+      </div>
+    </div>
+
+    <!-- Screenshot -->
+    <div class="xp-screenshot-wrap">
+      <img src="screenshot.png" alt="Portway v0.1 — browser selection window" width="620" height="340">
+      <div class="xp-screenshot-caption">Portway v0.1 — compact browser launcher</div>
+    </div>
+
+    <!-- Features -->
+    <div class="xp-group" id="features">
+      <div class="xp-group-title">&#128312; Features</div>
+      <div class="xp-features">
+        <div class="xp-feature">
+          <strong>&#9889; Instant Launch</strong>
+          <span>Set as default handler. Every link opens the picker — choose Chrome, Firefox, Brave, Edge, or others in one click.</span>
+        </div>
+        <div class="xp-feature">
+          <strong>&#128279; URL Rules</strong>
+          <span>Route domains to specific browsers automatically. github.com &rarr; Chrome, docs &rarr; Firefox. Your rules.</span>
+        </div>
+        <div class="xp-feature">
+          <strong>&#128274; Privacy Mode</strong>
+          <span>One-click incognito. Opens links in private/incognito mode across any browser. URLs are masked by default.</span>
+        </div>
+        <div class="xp-feature">
+          <strong>&#128187; 100% Offline</strong>
+          <span>No accounts, no telemetry, no network calls. Config encrypted with Windows DPAPI. Zero data leaves your PC.</span>
+        </div>
+        <div class="xp-feature">
+          <strong>&#128171; Lightweight</strong>
+          <span>~5 MB portable EXE. Built with Rust + WebView2. No Electron, no Node runtime. Starts in milliseconds.</span>
+        </div>
+        <div class="xp-feature">
+          <strong>&#128421; CLI Support</strong>
+          <span>Use <code>portway --browser chrome URL</code> from scripts, terminals, and automation tools.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Requirements -->
+    <div class="xp-group">
+      <div class="xp-group-title">&#128300; System Requirements</div>
+      <table class="xp-table">
+        <tr><th>OS</th><td>Windows 10 version 1803+ / Windows 11</td></tr>
+        <tr><th>Runtime</th><td>WebView2 (pre-installed on Windows 10/11)</td></tr>
+        <tr><th>Size</th><td>~5 MB (portable), ~1.6 MB (installer)</td></tr>
+        <tr><th>Architecture</th><td>x86-64</td></tr>
+      </table>
+    </div>
+
+    <!-- What Portway Never Does -->
+    <div class="xp-group">
+      <div class="xp-group-title">&#128683; What Portway Never Does</div>
+      <ul>
+        <li>Makes network requests of any kind</li>
+        <li>Collects usage data or telemetry</li>
+        <li>Modifies browser settings or profiles</li>
+        <li>Runs background processes or services</li>
+        <li>Stores anything outside its own config file</li>
+      </ul>
+    </div>
+
+    <!-- About -->
+    <div class="xp-group" id="about">
+      <div class="xp-group-title">&#128100; About</div>
+      <p>Portway was created by <strong>Thousif Ibrahim</strong> out of frustration with Windows lacking a built-in browser chooser. Existing solutions either required cloud accounts, bundled unnecessary runtimes, or collected telemetry. Portway does none of that.</p>
+      <table class="xp-table">
+        <tr><th>Developer</th><td>Thousif Ibrahim</td></tr>
+        <tr><th>Built with</th><td>Rust, Tauri 2.x, Vanilla HTML/CSS/JS</td></tr>
+        <tr><th>License</th><td>MIT — Free and open source</td></tr>
+        <tr><th>Repository</th><td><a href="https://github.com/Thousifibrahim/portway">github.com/Thousifibrahim/portway</a></td></tr>
+      </table>
+    </div>
+
+    <!-- Contribute -->
+    <div class="xp-contrib">
+      <span class="xp-contrib-icon">&#128161;</span>
+      <div class="xp-contrib-text">
+        <strong>Want to contribute or report a bug?</strong><br>
+        Raise an issue on GitHub: <a href="https://github.com/Thousifibrahim/portway/issues">github.com/Thousifibrahim/portway/issues</a><br>
+        For development: Pull the latest <code>main</code> branch, create your feature branch, then open a Pull Request targeting <code>main</code>. PRs are reviewed and accepted based on quality and project alignment.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Status Bar -->
+  <div class="xp-statusbar">
+    <span class="xp-statusbar-icon">&#9989; Done</span>
+    <span>&copy; 2025 Thousif Ibrahim &middot; Open Source under MIT</span>
+  </div>
+
+</div>
+
+<!-- XP Taskbar -->
+<div class="xp-taskbar">
+  <a href="https://github.com/Thousifibrahim/portway" class="xp-start-btn">
+    <svg width="14" height="14" viewBox="0 0 64 64" fill="none"><rect x="4" y="4" width="56" height="56" rx="8" fill="url(#pm3)"/><path d="M18 36c9 0 12-13 26-13" stroke="#fff" stroke-width="5" stroke-linecap="round"/><defs><linearGradient id="pm3" x1="4" y1="4" x2="60" y2="60"><stop stop-color="#2F7CF6"/><stop offset="1" stop-color="#32B66F"/></linearGradient></defs></svg>
+    Portway
+  </a>
+  <span class="xp-tray">v0.1.0</span>
+</div>
+
+</body>
+</html>

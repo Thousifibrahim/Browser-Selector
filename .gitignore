@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Rust / Tauri build outputs
+/target/
+src-tauri/target/
+
+# Local build artifacts
+binary/
+
+# Installer outputs (built from source)
+*.msi
+*.zip
+*.7z
+*.tar.gz
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+dist/
+build/
+
+# Test output
+coverage/
+playwright-report/
+test-results/

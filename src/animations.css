@@ -1,0 +1,25 @@
+/* Portway — Minimal animations */
+.shell-enter {
+  animation: shell-in 100ms ease-out both;
+}
+
+.shell-exit {
+  animation: shell-out 80ms ease-in forwards;
+}
+
+@keyframes shell-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shell-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-enter,
+  .shell-exit {
+    animation: none;
+  }
+}

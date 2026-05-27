@@ -1,0 +1,35 @@
+[package]
+name = "portway"
+version = "0.1.0"
+description = "A production-grade Windows browser launcher and link router"
+authors = ["Portway contributors"]
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "portway_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+url = "2"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
+[profile.dev]
+opt-level = 0

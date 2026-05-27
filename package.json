@@ -1,0 +1,18 @@
+{
+  "name": "portway",
+  "version": "0.1.0",
+  "description": "A production-grade Windows browser launcher and link router.",
+  "main": "index.js",
+  "scripts": {
+    "check:js": "node --check ./src/main.js",
+    "build:windows": "npx tauri build --target x86_64-pc-windows-gnu"
+  },
+  "keywords": ["browser", "launcher", "tauri", "windows"],
+  "author": "Portway contributors",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "png-to-ico": "^3.0.1",
+    "sharp": "^0.34.5"
+  }
+}
