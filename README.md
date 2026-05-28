@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  Keywords: Windows browser switcher, URL opener for Windows, browser picker, per-domain browser rules, privacy-first launcher.
+</p>
+
+<p align="center">
   <a href="https://github.com/Thousifibrahim/portway/releases"><img src="https://img.shields.io/github/v/release/Thousifibrahim/portway?style=flat-square&color=blue&label=Release" alt="Release"></a>
   <a href="https://github.com/Thousifibrahim/portway/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Thousifibrahim/portway?style=flat-square&color=green" alt="License"></a>
   <a href="https://github.com/Thousifibrahim/portway/issues"><img src="https://img.shields.io/github/issues/Thousifibrahim/portway?style=flat-square" alt="Issues"></a>
@@ -54,6 +58,8 @@ No accounts. No cloud. No telemetry. No Electron. Just Rust + WebView2.
 
 ## Download
 
+All binary artifacts are published via <a href="https://github.com/Thousifibrahim/portway/releases">GitHub Releases</a> to keep repository history clean.
+
 <p align="center">
   <a href="https://github.com/Thousifibrahim/portway/releases">
     <img src="https://img.shields.io/badge/Download-Portway%20v0.1-blue?style=for-the-badge&logo=windows" alt="Download">
@@ -67,6 +73,16 @@ No accounts. No cloud. No telemetry. No Electron. Just Rust + WebView2.
 | `Portway_0.1.0_x64_en-US.msi` | ~7 MB | MSI installer |
 
 > **Requires:** Windows 10 (1803+) or Windows 11 with WebView2 runtime (pre-installed on modern Windows).
+
+### Verify Download Integrity (SHA256)
+
+```powershell
+Get-FileHash .\portway.exe -Algorithm SHA256
+Get-FileHash .\Portway_0.1.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Portway_0.1.0_x64_en-US.msi -Algorithm SHA256
+```
+
+Compare these values with the checksums provided in the release notes.
 
 ---
 
@@ -214,6 +230,28 @@ Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before
 5. PRs are reviewed and accepted based on quality and project alignment
 
 For bugs, feature requests, or suggestions — [open an issue](https://github.com/Thousifibrahim/portway/issues).
+
+---
+
+## Search & Discoverability
+
+If you are publishing Portway publicly, set these in GitHub repository settings for better discoverability:
+
+- Description: `Privacy-first Windows browser launcher and URL opener with per-domain browser rules. No telemetry.`
+- Homepage: `https://thousifibrahim.github.io/portway/`
+- Suggested topics:
+  - `windows`
+  - `tauri`
+  - `rust`
+  - `browser`
+  - `url-handler`
+  - `protocol-handler`
+  - `default-browser`
+  - `browser-launcher`
+  - `privacy`
+  - `open-source`
+
+For release note structure, use [.github/RELEASE_TEMPLATE.md](.github/RELEASE_TEMPLATE.md).
 
 ---
 

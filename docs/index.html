@@ -3,8 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portway is a privacy-first Windows browser launcher and URL opener that lets you choose which browser opens each link, with per-domain routing and zero telemetry.">
+  <meta name="keywords" content="Portway, Windows browser launcher, URL opener, browser picker, default browser switcher, per-domain browser rules, privacy-first, no telemetry, Rust, Tauri">
+  <meta name="author" content="Thousif Ibrahim">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#245edc">
+  <link rel="canonical" href="https://thousifibrahim.github.io/portway/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portway - Browser Launcher for Windows">
+  <meta property="og:description" content="Open every link in the browser you choose. Fast Windows URL opener with per-domain rules, privacy mode, and no telemetry.">
+  <meta property="og:url" content="https://thousifibrahim.github.io/portway/">
+  <meta property="og:image" content="https://thousifibrahim.github.io/portway/screenshot.png">
+  <meta property="og:site_name" content="Portway">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Portway - Browser Launcher for Windows">
+  <meta name="twitter:description" content="Privacy-first Windows browser picker with per-domain routing. No telemetry, no cloud, no bloat.">
+  <meta name="twitter:image" content="https://thousifibrahim.github.io/portway/screenshot.png">
+
   <title>Portway — Browser Launcher for Windows</title>
   <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Portway",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Windows 10, Windows 11",
+      "url": "https://thousifibrahim.github.io/portway/",
+      "downloadUrl": "https://github.com/Thousifibrahim/portway/releases",
+      "author": {
+        "@type": "Person",
+        "name": "Thousif Ibrahim"
+      },
+      "description": "Portway is a lightweight Windows browser launcher and URL opener with per-domain browser rules, privacy mode, and no telemetry.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -100,6 +140,17 @@
           <span>Use <code>portway --browser chrome URL</code> from scripts, terminals, and automation tools.</span>
         </div>
       </div>
+    </div>
+
+    <!-- Download Packages -->
+    <div class="xp-group" id="download">
+      <div class="xp-group-title">&#128229; Download Packages</div>
+      <p>Download all binaries from <a href="https://github.com/Thousifibrahim/portway/releases">GitHub Releases</a>. Portway does not keep installers in repository history.</p>
+      <table class="xp-table">
+        <tr><th>Portable</th><td><code>portway.exe</code> + <code>WebView2Loader.dll</code></td></tr>
+        <tr><th>Installer</th><td><code>Portway_x64-setup.exe</code> (NSIS)</td></tr>
+        <tr><th>MSI</th><td><code>Portway_x64_en-US.msi</code></td></tr>
+      </table>
     </div>
 
     <!-- System Requirements -->
