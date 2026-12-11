@@ -11,7 +11,7 @@ This repository contains the source code and supporting files for **portway**.
 ## Getting started
 
 ```bash
-git clone https://github.com/Thousifibrahim/portway.git
+git clone https://github.com/Thousifibrahim/Browser-Selector.git
 cd portway
 ```
 
@@ -19,8 +19,8 @@ Check the repository files for the project-specific entry point and setup requir
 
 ## Project links
 
-- [Source code](https://github.com/Thousifibrahim/portway)
-- [Issues and discussions](https://github.com/Thousifibrahim/portway/issues)
+- [Source code](https://github.com/Thousifibrahim/Browser-Selector)
+- [Issues and discussions](https://github.com/Thousifibrahim/Browser-Selector/issues)
 
 ## License
 
